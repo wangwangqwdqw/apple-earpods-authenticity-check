@@ -16,7 +16,7 @@
 
     Examples:
       .\Check-EarPods.ps1
-      .\Check-EarPods.ps1 -ExpectedSerial "D0734HX0MF"
+      .\Check-EarPods.ps1 -ExpectedSerial "YOUR_SERIAL"
 #>
 
 [CmdletBinding()]
