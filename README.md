@@ -14,7 +14,7 @@
 Windows 会把序列号放进设备实例 ID 的最后一段，所以不需要第三方工具就能读出来：
 
 ```
-USB\VID_05AC&PID_110B\D0734HX0MF
+USB\VID_05AC&PID_110B\YOUR_SERIAL
                       └──────┘
                        序列号
 ```
@@ -48,7 +48,7 @@ powershell -ExecutionPolicy Bypass -File .\Check-EarPods.ps1
 3. 若已知线缆上的序列号，可直接自动比对：
 
 ```powershell
-.\Check-EarPods.ps1 -ExpectedSerial "D0734HX0MF"
+.\Check-EarPods.ps1 -ExpectedSerial "YOUR_SERIAL"
 ```
 
 ## 输出示例
@@ -59,11 +59,11 @@ powershell -ExecutionPolicy Bypass -File .\Check-EarPods.ps1
 
 厂商 ID (VID)     : 05AC  = Apple, Inc. [OK]
 产品 ID (PID)     : 110B  = EarPods (Lightning) [OK]
-序列号 (iSerial)  : D0734HX0MF
+序列号 (iSerial)  : YOUR_SERIAL
 设备名 (iProduct) : EarPods
 硬件版本 (REV)    : 0110
 接口编号          : 00, 03
-实例 ID           : USB\VID_05AC&PID_110B\D0734HX0MF
+实例 ID           : USB\VID_05AC&PID_110B\YOUR_SERIAL
 
 [3/3] 判定 ...
 序列号交叉比对：与线缆刻字/包装一致 [OK]
@@ -81,7 +81,7 @@ Get-PnpDevice -PresentOnly |
   Format-List FriendlyName, InstanceId, Status
 
 # 读取产品名与硬件 ID
-$id = 'USB\VID_05AC&PID_110B\D0734HX0MF'
+$id = 'USB\VID_05AC&PID_110B\YOUR_SERIAL'
 Get-PnpDeviceProperty -InstanceId $id |
   Where-Object { $_.KeyName -match 'BusReported|HardwareIds' } |
   Format-List
